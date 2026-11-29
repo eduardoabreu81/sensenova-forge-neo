@@ -1,0 +1,22 @@
+SenseNova-U1.6 for Forge Neo
+Copyright 2026 eduardoabreu81
+
+This extension is licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+
+It contains code ported from projects licensed under the Apache License, Version 2.0
+(see LICENSE-APACHE) and the GNU General Public License v3.0; their notices follow.
+
+forge_sensenova/native/layers.py, text_model.py, transformer.py, conditioning.py, checkpoints.py and sampling.py
+are ported from ComfyUI's SenseNova support (https://github.com/Comfy-Org/ComfyUI, commit 5f0d863,
+comfy/ldm/sensenova, comfy/text_encoders/sensenova.py, comfy/checkpoint_convert.py, GNU General Public License
+v3.0), with the behaviour of SenseNova-U1's reference implementation
+(https://github.com/OpenSenseNova/SenseNova-U1, commit d2d9bd1, src/sensenova_u1/models/neo_unify and
+examples/), Copyright SenseTime / OpenSenseNova, Apache License 2.0. The system message in conditioning.py is
+upstream's SYSTEM_MESSAGE_FOR_GEN.
+
+forge_sensenova/native/huggingface/sensenova-u1/tokenizer/ holds the tokenizer files of
+https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT (revision 8f582699), Apache License 2.0.
+text_encoder/config.json restates that model's language-model configuration.
+
+The SenseNova-U1.6 weights are not part of this extension. They are released by SenseNova under the Apache
+License 2.0 (https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT, https://huggingface.co/Comfy-Org/SenseNova-U1).

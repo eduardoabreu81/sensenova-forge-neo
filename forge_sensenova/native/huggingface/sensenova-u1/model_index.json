@@ -1,0 +1,8 @@
+{
+  "_class_name": "SenseNovaU16Pipeline",
+  "_diffusers_version": "0.36.0",
+  "text_encoder": ["transformers", "SenseNovaUnderstanding"],
+  "tokenizer": ["transformers", "Qwen2Tokenizer"],
+  "transformer": ["diffusers", "SenseNovaTransformer2DModel"],
+  "vae": ["diffusers", "SenseNovaPixelAutoencoder"]
+}
