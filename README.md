@@ -23,8 +23,6 @@ Generate and edit pictures with **[SenseNova-U1.6](https://huggingface.co/sensen
 > [!Important]
 > This extension requires an up-to-date **Forge Neo** (the `neo` branch). It was tested on `neo-2.33` (commit `6d5aa3bc`). On a Forge Neo that lacks something it needs, it stays disabled and tells you so in the console - Forge Neo itself keeps working as usual.
 
-> [!Note]
-> **Version 0.1.0, work in progress.** Everything below was tested on **one NVIDIA A40 (48 GB)** with Torch 2.14 and CUDA 13.0. Cards with less memory have not been tested yet. Full results, every test picture and its settings are in the **[wiki](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki)**.
 
 ---
 
