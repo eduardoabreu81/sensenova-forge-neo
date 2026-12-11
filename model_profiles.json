@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "profiles": [
+    {"preset": "sensenova", "name": "Upstream", "values": {"sampler": "Euler", "scheduler": "SenseNova", "steps": 50, "cfg": 4.0, "shift": 3.0, "width": 2048, "height": 2048}},
+    {"preset": "sensenova", "name": "8-step LoRA", "values": {"sampler": "Euler", "scheduler": "SenseNova", "steps": 8, "cfg": 1.0, "shift": 3.0, "width": 2048, "height": 2048}},
+    {"preset": "sensenova", "name": "4-step LoRA", "values": {"sampler": "Euler", "scheduler": "SenseNova", "steps": 4, "cfg": 1.0, "shift": 3.0, "width": 2048, "height": 2048}}
+  ]
+}
