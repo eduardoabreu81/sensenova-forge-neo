@@ -47,7 +47,7 @@ Generate and edit pictures with **[SenseNova-U1.6](https://huggingface.co/sensen
 - **Six checkpoint formats** - Comfy-Org's bf16 and int8 ConvRot, SenseNova's official Native INT8 and Native FP8, gpuworks' FP8 and SenseNova's official GGUF Q4_0; the FP8 files are converted to INT8 ConvRot when they load
 - **Editing with reference pictures** - the img2img picture and the pictures of Forge's **ImageStitch Integrated** go into the prompt as *Image-1*, *Image-2*, ...
 - **Turbo LoRAs** - the 8-step and 4-step LoRAs work as plain `<lora:...>` tags, at CFG 1
-- **sensenova** UI preset and **SenseNova** schedule - upstream's sampling (Euler, 50 steps, CFG 4, Shift 3), ready to generate
+- **SenseNova-U1.6** UI preset and **SenseNova** schedule - upstream's sampling (Euler, 50 steps, CFG 4, Shift 3), ready to generate
 - **Upstream's CFG normalization** (`none` / `global` / `channel`) as a setting
 - **Think mode** - the model reasons about the prompt in text before drawing, as upstream's think mode does
 - **Self-correction** (the model critiques its picture and redraws it) - experimental, see below
@@ -207,7 +207,7 @@ More in [Editing and References](https://github.com/eduardoabreu81/sensenova-for
 | 8-step LoRA | [`sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors`](https://huggingface.co/Comfy-Org/SenseNova-U1/blob/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors) (Comfy-Org) | `models/Lora` |
 | 4-step LoRA | [`SenseNova-U1.6-8B-MoT-LoRA-4step-v1.0-ComfyUI.safetensors`](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT-LoRAs/blob/main/SenseNova-U1.6-8B-MoT-LoRA-4step-v1.0-ComfyUI.safetensors) (SenseNova) | `models/Lora` |
 
-7. Pick the **sensenova** UI preset and the checkpoint, and generate
+7. Pick the **SenseNova-U1.6** UI preset (**sensenova** on an older Forge Neo) and the checkpoint, and generate
 
 Every tested file, with the bf16, Native and FP8 options, is listed in [Models](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki/Models).
 
@@ -220,12 +220,12 @@ Every tested file, with the bf16, Native and FP8 options, is listed in [Models](
 
 | | Sampler | Schedule type | Steps | CFG | Shift | Size |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Upstream's (the **sensenova** preset) | Euler | SenseNova | 50 | 4 | 3 | 2048x2048 |
+| Upstream's (the **SenseNova-U1.6** preset) | Euler | SenseNova | 50 | 4 | 3 | 2048x2048 |
 | 8-step LoRA | Euler | SenseNova | 8 | 1 | 3 | 2048x2048 |
 | 4-step LoRA | Euler | SenseNova | 4 | 1 | 3 | 2048x2048 |
 | Editing (img2img, Denoising strength 1) | Euler | SenseNova | 50 | 4 | 3 | 2048x2048 |
 
-The **sensenova** preset sets the sampler, schedule, steps, CFG and Shift. Upstream generates at about 4 megapixels (2048x2048); text-to-image at 1024x1024 also came out clean and is about three times faster. Leave the negative prompt empty unless you need it - with reference pictures its text is not used, as upstream does.
+The **SenseNova-U1.6** preset (**sensenova** on an older Forge Neo) sets the sampler, schedule, steps, CFG and Shift. Upstream generates at about 4 megapixels (2048x2048); text-to-image at 1024x1024 also came out clean and is about three times faster. Leave the negative prompt empty unless you need it - with reference pictures its text is not used, as upstream does.
 
 ---
 
