@@ -2,7 +2,7 @@
 # A "sensenova" UI preset, added at runtime, in whichever preset system the installed Forge Neo has:
 #   - the preset registry (Forge Neo's presets rewrite): presets are JSON files, and an extension adds an architecture
 #     with register_arch from on_ui_settings, since Forge clears them before every UI build. The preset then shows in
-#     the Presets Editor, where the user can change it (user.json keeps the changes). Its "shift" shows Forge's Shift
+#     the Preset Editor, where the user can change it (user.json keeps the changes). Its "shift" shows Forge's Shift
 #     slider, which the engine applies (use_shift);
 #   - before it: PresetArch gains a member and the preset's options are registered through Forge Neo's own
 #     presets.register, so they match every other preset (same mechanism as the MOSS-Image extension). Being in
