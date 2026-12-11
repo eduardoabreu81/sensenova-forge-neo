@@ -10,7 +10,7 @@
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![Model](https://img.shields.io/badge/Model-SenseNova--U1.6%208B%20MoT-purple)](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT)
-[![Version](https://img.shields.io/badge/Version-0.1.0-brightgreen)](https://github.com/eduardoabreu81/sensenova-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.2.0-brightgreen)](https://github.com/eduardoabreu81/sensenova-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 [![Wiki](https://img.shields.io/badge/Docs-Wiki-lightgrey)](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki)
 
@@ -40,6 +40,11 @@ Generate and edit pictures with **[SenseNova-U1.6](https://huggingface.co/sensen
 ---
 
 ## 🆕 What's New
+
+### v0.2.0 - Forge Neo's New Presets
+
+- **Works with Forge Neo's new UI presets** - after Forge Neo's [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680) the extension stayed disabled; it now loads on the new Forge Neo and on older ones. The preset is now called **SenseNova-U1.6** and shows in Forge's **Preset Editor** (Settings > System), where you can change it
+- **Suggestions for Model Profiles** - with [Model Profiles](https://github.com/eduardoabreu81/sd-model-profiles-neo) installed, the README's setups are suggested: **Upstream** (Euler, SenseNova, 50 steps, CFG 4) and the **8-step** and **4-step LoRA** (CFG 1), all with Shift 3 at 2048x2048
 
 ### v0.1.0 - First Release
 
