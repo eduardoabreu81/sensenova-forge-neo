@@ -5,7 +5,8 @@
 import importlib
 import inspect
 
-# what the backend imports or patches, by module; an older (or newer) Forge Neo misses some of these
+# what the backend imports or patches, by module; an older (or newer) Forge Neo misses some of these. The UI preset is
+# not here: presets.py adapts to either preset system of Forge Neo, and without one the model still works
 REQUIRED = {
     "backend.args": ("dynamic_args",),
     "backend.attention": ("attention_function",),
@@ -30,7 +31,6 @@ REQUIRED = {
     "modules.sd_samplers": ("create_sampler",),
     "modules.images": ("save_image",),
     "modules.sd_schedulers": ("Scheduler", "all_schedulers", "schedulers", "schedulers_map"),
-    "modules_forge.presets": ("PresetArch", "SAMPLERS", "SCHEDULERS", "STEPS", "CFG", "register"),
     "huggingface_guess.detection": ("detect_unet_config",),
     "huggingface_guess.model_list": ("models", "BASE", "ModelType"),
     "huggingface_guess.latent": ("LatentFormat",),
