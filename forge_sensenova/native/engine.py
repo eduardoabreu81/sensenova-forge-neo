@@ -77,11 +77,19 @@ class SenseNovaEngine(ForgeDiffusionEngine):
             if hasattr(dynamic_args, flag):
                 setattr(dynamic_args, flag, False)
 
-    def set_shift(self, shift: float, *args, **kwargs):
+    def set_shift(self, shift: float, width: int = 0, height: int = 0, *args, **kwargs):
+        """Forge calls this before each sampling pass (Hires fix too) with the pass's size. Returns the shift applied:
+        a newer Forge Neo writes Shift / Hires Shift in the infotext from it; an older one writes the slider's value,
+        the same one unless the slider is at 0 or below."""
         # a preset without the Shift slider still passes its Distilled CFG value: upstream's 3 then
         if not shift or shift <= 0:
             shift = SHIFT
-        super().set_shift(shift, *args, **kwargs)
+        # newer Forge Neo's set_shift(shift, width, height) returns what it applied, None without use_shift; an older
+        # one, set_shift(shift, *args, **kwargs), returns nothing
+        applied = super().set_shift(shift, width, height)
+        if applied is None and self.use_shift:
+            applied = shift
+        return applied
 
     def _compute_dtype(self, device) -> torch.dtype:
         # upstream runs bfloat16; float16 overflows in this model, float32 is the fallback
