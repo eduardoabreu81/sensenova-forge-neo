@@ -42,3 +42,22 @@ def test_schedule_is_upstreams_grid(steps, shift):
     expected = 1.0 - ref.upstream_timesteps(steps, shift)
     assert torch.allclose(sampling.schedule(steps, shift), expected, atol=1e-6)
     assert sampling.schedule(steps, shift)[0] == 1.0 and sampling.schedule(steps, shift)[-1] == 0.0
+
+
+def test_an_edits_noise_is_shuffled_by_its_pictures():
+    from forge_sensenova.native.sampling import decorrelate, pictures_key
+
+    noise = torch.randn(2, 3, 64, 96)
+    first, second = torch.rand(1, 3, 40, 40), torch.rand(1, 3, 40, 40)
+    key = pictures_key([first])
+    shuffled = decorrelate(noise, key)
+    assert shuffled.shape == noise.shape and not torch.equal(shuffled, noise)
+    # the same values: each pixel keeps its three channels, every picture of a batch the same order
+    assert torch.equal(shuffled.sum(dim=1).flatten(1).sort().values, noise.sum(dim=1).flatten(1).sort().values)
+    # and no trace of the noise it came from
+    assert abs(float((shuffled * noise).mean())) < 0.03
+    # reproducible with the same pictures, another order with others
+    assert torch.equal(shuffled, decorrelate(noise, pictures_key([first.clone()])))
+    assert len({key, pictures_key([second]), pictures_key([first, second])}) == 3
+    # without pictures the noise is left as it is
+    assert pictures_key([]) == 0 and decorrelate(noise, 0) is noise

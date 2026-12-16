@@ -21,7 +21,7 @@ from . import cfg_norm, conditioning, settings
 from .checkpoints import TE_NAME
 from .model import SenseNova
 from .pixel_vae import vae_class
-from .sampling import SHIFT, predictor_class
+from .sampling import SHIFT, pictures_key, predictor_class
 from .text_engine import MAX_LENGTH, SenseNovaTextEngine
 
 logger = logging.getLogger("forge_sensenova")
@@ -55,6 +55,8 @@ def _critique_progress(step: int, total: int) -> None:
 
 class SenseNovaEngine(ForgeDiffusionEngine):
     matched_guesses = [SenseNova]
+    # the reference pictures of the last positive prompt (sampling.pictures_key), for the edit's starting noise
+    edit_key = 0
 
     def __init__(self, estimated_config, huggingface_components):
         super().__init__(estimated_config, huggingface_components)
@@ -110,6 +112,8 @@ class SenseNovaEngine(ForgeDiffusionEngine):
                 pictures.insert(0, self.ini_latent)
             if consume:
                 self.ini_latent = None
+        if consume:
+            self.edit_key = pictures_key(pictures)
         if not pictures:
             return []
         pixels = conditioning.reference_pixels(len(pictures), settings.reference_megapixels())

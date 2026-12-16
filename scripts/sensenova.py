@@ -33,3 +33,27 @@ if ENABLED:
         presets.hook()  # Forge Neo's preset registry: on every load, since a UI reload clears the callbacks
     except Exception as e:
         print(f"[SenseNova] could not add its UI preset: {e}")
+
+    from modules import scripts as _scripts
+
+    class SenseNovaScript(_scripts.Script):
+        """Forge Neo, no UI: shuffles an edit's starting noise (native/sampling.py), so that the seed that made a
+        picture can edit it."""
+
+        def title(self):
+            return "SenseNova"
+
+        def show(self, is_img2img):
+            return _scripts.AlwaysVisible
+
+        def ui(self, is_img2img):
+            return []
+
+        def process_before_every_sampling(self, p, *args, **kwargs):
+            engine, noise = getattr(p, "sd_model", None), kwargs.get("noise")
+            if not getattr(engine, "is_sensenova", False) or not engine.edit_key or noise is None:
+                return
+            from forge_sensenova.native.sampling import decorrelate
+
+            changed = getattr(p, "modified_noise", None)
+            p.modified_noise = decorrelate(noise if changed is None else changed, engine.edit_key)

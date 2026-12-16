@@ -4,7 +4,10 @@
 #   most 16): Forge's k-diffusion samplers start from predictor.noise_scaling, for txt2img and img2img alike, so a
 #   predictor subclass is enough;
 # - the "SenseNova" scheduler: upstream's grid, sigma_i = shift(1 - i / n) for i = 0..n (the time-shifted linspace,
-#   last sigma 0), with the shift Forge's Shift slider sets on the predictor (3 by default).
+#   last sigma 0), with the shift Forge's Shift slider sets on the predictor (3 by default);
+# - an edit's starting noise is shuffled (decorrelate), as the Qwen-Image 2.1 extension does.
+
+import hashlib
 
 import torch
 
@@ -27,6 +30,28 @@ def schedule(n: int, shift: float = SHIFT) -> torch.Tensor:
     if n < 1:
         raise ValueError("SenseNova needs at least one step")
     return time_snr_shift(shift, torch.linspace(1.0, 0.0, n + 1, dtype=torch.float32))
+
+
+def pictures_key(pictures) -> int:
+    """A number that stands for an edit's reference pictures (tensors), 0 without any."""
+    if not pictures:
+        return 0
+    digest = hashlib.sha256()
+    for picture in pictures:
+        digest.update(picture.detach().float().mul(255).round().to(torch.int16).cpu().contiguous().numpy().tobytes())
+    return (int.from_bytes(digest.digest()[:8], "little") >> 1) or 1
+
+
+def decorrelate(noise: torch.Tensor, key: int) -> torch.Tensor:
+    """An edit's starting noise, its pixels shuffled in an order that follows from the reference pictures. With the seed
+    and size that made a picture, its edit would start from the very noise the picture grew from: the model reads the
+    match as detail and burns the edit (harsh contrast, black and white grain). The noise stays Gaussian, and the same
+    seed and pictures still give the same edit."""
+    if not key:
+        return noise
+    height, width = noise.shape[-2:]
+    order = torch.randperm(height * width, generator=torch.Generator().manual_seed(key)).to(noise.device)
+    return noise.flatten(-2)[..., order].reshape(noise.shape)
 
 
 def current_shift() -> float:
