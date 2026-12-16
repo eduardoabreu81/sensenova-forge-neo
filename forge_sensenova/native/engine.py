@@ -7,6 +7,7 @@
 # both and dropped after the positive one. Forge's prompt cache already notices a new img2img picture (its hash is
 # part of the cache key) and new ImageStitch images (ImageStitch clears the cache).
 
+import inspect
 import logging
 
 import torch
@@ -28,6 +29,12 @@ logger = logging.getLogger("forge_sensenova")
 # Forge Neo's per-model flags, set by words in the checkpoint path or the embedded folder's: none applies here
 FORGE_FLAGS = ("kontext", "edit", "qwen21", "klein", "wan", "pid", "anima", "krea2", "moss")
 THINKING_PARAM = "SenseNova thinking"
+
+
+def _base_takes_size() -> bool:
+    # Forge's own set_shift: (shift, width, height) until 2026-12-13, (shift) since then
+    kinds = inspect.signature(ForgeDiffusionEngine.set_shift).parameters
+    return "width" in kinds or any(x.kind is x.VAR_POSITIONAL for x in kinds.values())
 
 
 def _should_stop() -> bool:
@@ -78,15 +85,15 @@ class SenseNovaEngine(ForgeDiffusionEngine):
                 setattr(dynamic_args, flag, False)
 
     def set_shift(self, shift: float, width: int = 0, height: int = 0, *args, **kwargs):
-        """Forge calls this before each sampling pass (Hires fix too) with the pass's size. Returns the shift applied:
-        a newer Forge Neo writes Shift / Hires Shift in the infotext from it; an older one writes the slider's value,
-        the same one unless the slider is at 0 or below."""
+        """Forge calls this before each sampling pass (Hires fix too); until 2026-12-13 with the pass's size, which this
+        shift does not depend on but Forge's own set_shift asked for, since then without it. Returns the shift applied:
+        a newer Forge Neo writes Shift / Hires Shift in the infotext from it; an older one writes the slider's value, the
+        same one unless the slider is at 0 or below."""
         # a preset without the Shift slider still passes its Distilled CFG value: upstream's 3 then
         if not shift or shift <= 0:
             shift = SHIFT
-        # newer Forge Neo's set_shift(shift, width, height) returns what it applied, None without use_shift; an older
-        # one, set_shift(shift, *args, **kwargs), returns nothing
-        applied = super().set_shift(shift, width, height)
+        # Forge's own returns what it applied, None without use_shift; before its presets rewrite it returned nothing
+        applied = super().set_shift(shift, width, height) if _base_takes_size() else super().set_shift(shift)
         if applied is None and self.use_shift:
             applied = shift
         return applied

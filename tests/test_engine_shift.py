@@ -29,6 +29,16 @@ class NewBase:
         return shift
 
 
+class CurrentBase:
+    """Forge Neo's ForgeDiffusionEngine.set_shift since 2026-12-13 (8ab99171): the shift alone."""
+
+    def set_shift(self, shift):
+        if not self.use_shift:
+            return None
+        self.applied = shift
+        return shift
+
+
 class OldBase:
     """An older Forge Neo's ForgeDiffusionEngine.set_shift: anything after the shift is ignored, nothing returned."""
 
@@ -89,6 +99,14 @@ def test_new_forge_without_use_shift_returns_none(engine):
     model = engine(NewBase)
     model.use_shift = False
     assert model.set_shift(5.0, 1024, 1024) is None
+
+
+def test_current_forge_passes_the_shift_alone(engine):
+    model = engine(CurrentBase)
+    assert model.set_shift(shift=5.0) == 5.0 and model.applied == 5.0
+    assert model.set_shift(shift=0) == 3.0 and model.applied == 3.0
+    model.use_shift = False
+    assert model.set_shift(shift=5.0) is None
 
 
 def test_old_forge_keyword_size_applies_the_slider(engine):
