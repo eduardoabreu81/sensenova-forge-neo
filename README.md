@@ -9,19 +9,21 @@
 <div align="center">
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
+[![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
+[![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
 [![Model](https://img.shields.io/badge/Model-SenseNova--U1.6%208B%20MoT-purple)](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT)
 [![Version](https://img.shields.io/badge/Version-0.2.0-brightgreen)](https://github.com/eduardoabreu81/sensenova-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 [![Wiki](https://img.shields.io/badge/Docs-Wiki-lightgrey)](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki)
 
-> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
+> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
 
 </div>
 
 Generate and edit pictures with **[SenseNova-U1.6](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT)** inside Forge Neo, using the checkpoint selector, preset and Generate button you already know. SenseNova-U1.6 is an 8B "mixture of transformers" model that draws **directly in pixels**: one checkpoint file holds the whole model, with no separate text encoder and no VAE to pick.
 
 > [!Important]
-> This extension requires an up-to-date **Forge Neo** (the `neo` branch). It was tested on `neo-2.33` (commit `6d5aa3bc`). On a Forge Neo that lacks something it needs, it stays disabled and tells you so in the console - Forge Neo itself keeps working as usual.
+> This extension requires an up-to-date **Forge Neo** (the `neo` branch) or **reForge**. On a version that lacks something it needs, it stays disabled and tells you so in the console - the WebUI itself keeps working as usual. On reForge it adds what reForge's own SenseNova lacks: see [reForge](#-reforge).
 
 
 ---
@@ -30,6 +32,7 @@ Generate and edit pictures with **[SenseNova-U1.6](https://huggingface.co/sensen
 
 - [What's New](#-whats-new)
 - [Features](#-features)
+- [reForge](#-reforge)
 - [Installation](#-installation)
 - [Recommended Settings](#%EF%B8%8F-recommended-settings)
 - [Tips](#-tips)
@@ -127,22 +130,23 @@ Times are the whole request on an A40; each picture includes loading its checkpo
 
 <table>
 <tr>
-<td align="center"><img src=".github/images/mug.jpg" alt="The original white mug" width="200"><br><sub>Original</sub></td>
-<td align="center"><img src=".github/images/edit-mug-1024.jpg" alt="The mug made glossy red at 1024x1024, over-contrasted" width="200"><br><sub>Edit at 1024x1024: over-contrasted</sub></td>
-<td align="center"><img src=".github/images/edit-mug-2048.jpg" alt="The mug made glossy red at 2048x2048, clean" width="200"><br><sub>Edit at 2048x2048: clean</sub></td>
-</tr>
-<tr>
-<td align="center"><img src=".github/images/fisherman.jpg" alt="Image-1, the fisherman" width="200"><br><sub>Image-1 (and the mug above as Image-2)</sub></td>
-<td align="center"><img src=".github/images/edit-fisherman-mug-1024.jpg" alt="The fisherman holding the mug, 1024x1024, over-contrasted" width="200"><br><sub>Two references at 1024x1024</sub></td>
-<td align="center"><img src=".github/images/edit-fisherman-mug-2048.jpg" alt="The fisherman holding the mug, 2048x2048, clean" width="200"><br><sub>Two references at 2048x2048</sub></td>
+<td align="center"><img src=".github/images/climber.jpg" alt="A climber in a red tank top on an orange rock wall" width="240"><br><sub>Original</sub></td>
+<td align="center"><img src=".github/images/edit-climber.jpg" alt="The same climber in a yellow tank top, with a blue rope" width="240"><br><sub>"Make her tank top bright yellow and the rope blue, keep everything else"</sub></td>
 </tr>
 </table>
-<p align="center"><sub>"Make the mug glossy red and add a thin wisp of steam rising from it, keep everything else" and "Put the mug from Image-2 in the hands of the fisherman in Image-1" - int8, 50 steps, CFG 4</sub></p>
+<table>
+<tr>
+<td align="center"><img src=".github/images/player.jpg" alt="Image-1, a football player in a green kit" width="200"><br><sub>Image-1</sub></td>
+<td align="center"><img src=".github/images/trophy.jpg" alt="Image-2, a golden trophy" width="200"><br><sub>Image-2</sub></td>
+<td align="center"><img src=".github/images/edit-player-trophy.jpg" alt="The player lifts the trophy above his head in a full stadium, confetti falling" width="200"><br><sub>"The man in Image-1 lifts the trophy from Image-2 above his head with both hands in a packed stadium at night..."</sub></td>
+</tr>
+</table>
+<p align="center"><sub>int8, 2048x2048, 50 steps, CFG 4, the originals made by SenseNova too</sub></p>
 
 - Put the picture in **img2img**, set **Denoising strength** to 1 and write the change as the prompt
 - More pictures go in through **ImageStitch Integrated**; with several pictures, refer to them as *Image-1* (the img2img picture), *Image-2*, ... in the prompt
-- **The output size decides the quality.** At 1024x1024 edits come out "cooked" (harsh contrast and sharpening) - in ComfyUI too, so it is the model, not the extension. At about **4 megapixels (2048x2048)**, the size upstream uses, edits come out clean and match ComfyUI
-- At 1024x1024, references at 1 MP, CFG 2.5, CFG 1, CFG normalization and an img2img refine pass did not fix it - use 2048x2048 for edits
+- **Any seed works, also the one that made the picture.** With the same seed and size, an edit used to start from the very noise its picture grew from and came out burned (harsh contrast, black and white grain). The extension now shuffles the starting noise of every edit; the same seed and pictures still give the same edit
+- Edits came out clean from 1024x1024 to 2048x2048 in our tests; about 4 megapixels (2048x2048) is the size upstream uses
 - Each reference picture is resized as upstream does (about 4 MP each for one or two pictures); **Settings → Stable Diffusion → SenseNova → [SenseNova] Size of each reference image (megapixels)** changes it
 - Turn off **[SenseNova] Use the img2img picture as a reference image (editing)** for ordinary img2img
 
@@ -152,7 +156,7 @@ More in [Editing and References](https://github.com/eduardoabreu81/sensenova-for
 
 - Upstream's `cfg_norm`: after CFG, the guided step is scaled down wherever it grew longer than the plain conditional one - per picture (`global`) or per 32x32-pixel token (`channel`)
 - **Settings → Stable Diffusion → SenseNova → [SenseNova] CFG normalization**; `none` is upstream's default
-- In our tests it did not fix the over-contrasted 1024x1024 edits; it is there for experimenting
+- In our tests the edits came out clean without it; it is there for experimenting
 
 ### 🧠 Think Mode
 
@@ -186,13 +190,28 @@ More in [Editing and References](https://github.com/eduardoabreu81/sensenova-for
 
 ---
 
+## 🔁 reForge
+
+The extension also runs on **[reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)** (Panchovix, Gradio 6), which loads SenseNova and its LoRAs itself on ComfyUI's code. There the extension adds only what reForge lacks, without changing any reForge file:
+
+- **[Editing](#%EF%B8%8F-editing-with-reference-pictures)** - put up to three pictures in reForge's own **Reference images** field and write the change as the prompt; with several, call them *Image-1*, *Image-2*... No img2img needed
+- **[Think mode](#-think-mode)** - the same option, on its page in **Settings → SenseNova**, with the size of the references and the [CFG normalization](#%EF%B8%8F-cfg-normalization)
+- **The SenseNova schedule type** - upstream's own grid - and upstream's steps and CFG under **Family defaults**
+
+<p align="center"><img src=".github/images/reforge.jpg" alt="Six pictures from reForge: a climber in a red top; a portrait of another woman, which reForge drew from the edit instruction alone; the climber with a yellow top and a blue rope; a football player lifting a trophy; a scoreboard that reads 1 to 2; and one that reads 4 to 2, with a small stray 1 beside the 4" width="900"></p>
+<p align="center"><sub>reForge, int8. From the left: a picture, "make her tank top bright yellow and the rope blue" without the extension and with it, two references in one picture, and a score to work out (1-2, then three more goals) without think mode (1-2) and with it (4-2, with a small stray 1)</sub></p>
+
+[Self-correction](#-self-correction-experimental) works on Forge Neo only.
+
+---
+
 ## 📦 Installation
 
-1. Open Forge Neo WebUI
+1. Open Forge Neo or reForge
 2. Go to **Extensions** → **Install from URL**
 3. Paste: `https://github.com/eduardoabreu81/sensenova-forge-neo`
 4. Click **Install** and restart the WebUI
-5. Check the console for `[SenseNova] native backend enabled`
+5. Check the console for `[SenseNova] native backend enabled` (`[SenseNova] reForge: ...` on reForge)
 6. Download a checkpoint and, if you like, the turbo LoRAs:
 
 | Part | File | Folder |
@@ -202,7 +221,7 @@ More in [Editing and References](https://github.com/eduardoabreu81/sensenova-for
 | 8-step LoRA | [`sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors`](https://huggingface.co/Comfy-Org/SenseNova-U1/blob/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors) (Comfy-Org) | `models/Lora` |
 | 4-step LoRA | [`SenseNova-U1.6-8B-MoT-LoRA-4step-v1.0-ComfyUI.safetensors`](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT-LoRAs/blob/main/SenseNova-U1.6-8B-MoT-LoRA-4step-v1.0-ComfyUI.safetensors) (SenseNova) | `models/Lora` |
 
-7. Pick the **SenseNova-U1.6** UI preset (**sensenova** on an older Forge Neo) and the checkpoint, and generate
+7. Pick the **SenseNova-U1.6** UI preset (**sensenova** on an older Forge Neo) and the checkpoint, and generate. On reForge, pick the checkpoint with **SD VAE** and **Text Encoder** on **Automatic**
 
 Every tested file, with the bf16, Native and FP8 options, is listed in [Models](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki/Models).
 
@@ -226,7 +245,6 @@ The **SenseNova-U1.6** preset (**sensenova** on an older Forge Neo) sets the sam
 
 ## 💡 Tips
 
-- Use 2048x2048 (or another size of about 4 MP) for edits; at 1024x1024 they come out over-contrasted
 - Describe poses that are easy to draw: *a fox standing, full body visible* came out right in every format; *a fox curled up* came out as a ball of fur in every format and in ComfyUI too ([Bloopers](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki/Bloopers))
 - Put the exact words of a sign or title in the prompt; keep the rest of the text short
 - **Don't end a prompt with `:` and a number** (a time like `9:15`, a ratio like `16:9`): Forge Neo reads a trailing `:15` as a prompt weight, for every model. Add words after it - `9:15 in the morning`, `9:15 am`
@@ -242,10 +260,10 @@ The **SenseNova-U1.6** preset (**sensenova** on an older Forge Neo) sets the sam
 | :--- | :--- |
 | `[SenseNova] native backend enabled (torch ...)` | All good |
 | `[SenseNova] this Forge Neo is too old or too new for the extension, so it stays disabled` | Forge Neo lacks something the extension needs, listed below the message. Update Forge Neo (`git pull` on the `neo` branch) and restart |
-| `[SenseNova] failed to enable, Forge Neo is unchanged:` | [Report it](https://github.com/eduardoabreu81/sensenova-forge-neo/issues) with the full console output |
+| `[SenseNova] failed to enable, the WebUI is unchanged:` | [Report it](https://github.com/eduardoabreu81/sensenova-forge-neo/issues) with the full console output |
 | `this SenseNova checkpoint has no understanding tower` | The file holds only part of the model. Use a complete checkpoint, such as `sensenova_u1.6_8b_mot_int8_convrot.safetensors` |
 | `the file selected under VAE / Text Encoder is not used` | Only a warning: SenseNova needs nothing there. Clear the selection to silence it |
-| Edits look harsh, over-sharpened, over-saturated | Raise the output size to 2048x2048 |
+| Edits look harsh, over-sharpened, grainy | Update the extension: before v0.3.0 an edit with the seed and size that made its picture came out burned |
 | The whole picture comes out burned, noisy and over-saturated | Check the end of the prompt: one that ends in `:` and a number (`... after 9:15`) is read by Forge Neo as text with a weight (`... after 9` at weight 15). Add words after the number |
 | `[SenseNova] self-correction needs batch size 1` | Set **Batch size** to 1, or turn self-correction off |
 
