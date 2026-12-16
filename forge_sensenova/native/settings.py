@@ -106,7 +106,8 @@ def clear_prompt_cache() -> None:
     StableDiffusionProcessing.cached_uc = [None, None, None]
 
 
-def register() -> None:
+def register(names=None) -> None:
+    """Adds the options, or only those named (reForge has fewer)."""
     import gradio as gr
     from modules import shared
     from modules.options import OptionInfo
@@ -127,7 +128,7 @@ def register() -> None:
         .info(CFG_NORM_INFO),
     }
     for name, info in options.items():
-        if name in shared.opts.data_labels:
+        if name in shared.opts.data_labels or (names is not None and name not in names):
             continue
         info.onchange = clear_prompt_cache
         info.section = SECTION

@@ -1,7 +1,7 @@
-# SenseNova-U1.6 support for Forge Neo
-# Entry point: Forge Neo imports every scripts/*.py at startup, before the UI and before any model loads, which is
+# SenseNova-U1.6 support for Forge Neo and reForge
+# Entry point: the WebUI imports every scripts/*.py at startup, before the UI and before any model loads, which is
 # when the model gets registered in the checkpoint list. Everything runs in the module scope; any failure leaves
-# Forge Neo unchanged and says so in the console.
+# the WebUI unchanged and says so in the console.
 
 import sys
 import traceback
@@ -9,22 +9,58 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-ENABLED = False
+ENABLED = False  # Forge Neo: the extension's own SenseNova engine
+REFORGE = False  # reForge (Panchovix): reForge's own SenseNova, with what it lacks (forge_sensenova/reforge.py)
 
 try:
-    from forge_sensenova.native import compat
+    from forge_sensenova import reforge
 
-    _problems = compat.check()
-    if _problems:
-        compat.report(_problems)
+    if reforge.available():
+        _problems = reforge.check()
+        if _problems:
+            reforge.report(_problems)
+        else:
+            reforge.apply()
+            REFORGE = True
     else:
-        from forge_sensenova.native import patches
+        from forge_sensenova.native import compat
 
-        patches.apply()
-        ENABLED = True
+        _problems = compat.check()
+        if _problems:
+            compat.report(_problems)
+        else:
+            from forge_sensenova.native import patches
+
+            patches.apply()
+            ENABLED = True
 except Exception:
-    print("[SenseNova] failed to enable, Forge Neo is unchanged:")
+    print("[SenseNova] failed to enable, the WebUI is unchanged:")
     traceback.print_exc()
+
+if REFORGE:
+    from modules import scripts as _scripts
+
+    class SenseNovaReforge(_scripts.Script):
+        """reForge, no UI: tells the prompt encoding which generation runs, and the sampling its pictures."""
+
+        def title(self):
+            return reforge.SCRIPT_TITLE
+
+        def show(self, is_img2img):
+            return _scripts.AlwaysVisible
+
+        def ui(self, is_img2img):
+            return []
+
+        def process(self, p, *args):
+            reforge.start(p)
+
+        def process_before_every_sampling(self, p, *args, **kwargs):
+            if reforge.is_sensenova(p):
+                reforge.before_sampling(p)
+
+        def postprocess(self, p, processed, *args):
+            reforge.finish()
 
 if ENABLED:
     try:
