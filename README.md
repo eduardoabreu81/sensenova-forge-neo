@@ -12,7 +12,7 @@
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
 [![Model](https://img.shields.io/badge/Model-SenseNova--U1.6%208B%20MoT-purple)](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT)
-[![Version](https://img.shields.io/badge/Version-0.2.0-brightgreen)](https://github.com/eduardoabreu81/sensenova-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.3.0-brightgreen)](https://github.com/eduardoabreu81/sensenova-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 [![Wiki](https://img.shields.io/badge/Docs-Wiki-lightgrey)](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki)
 
@@ -44,10 +44,11 @@ Generate and edit pictures with **[SenseNova-U1.6](https://huggingface.co/sensen
 
 ## 🆕 What's New
 
-### v0.2.0 - Forge Neo's New Presets
+### v0.3.0 - reForge, And Edits With Any Seed
 
-- **Works with Forge Neo's new UI presets** - after Forge Neo's [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680) the extension stayed disabled; it now loads on the new Forge Neo and on older ones. The preset is now called **SenseNova-U1.6** and shows in Forge's **Preset Editor** (Settings > System), where you can change it
-- **Suggestions for Model Profiles** - with [Model Profiles](https://github.com/eduardoabreu81/sd-model-profiles-neo) installed, the README's setups are suggested: **Upstream** (Euler, SenseNova, 50 steps, CFG 4) and the **8-step** and **4-step LoRA** (CFG 1), all with Shift 3 at 2048x2048
+- **Runs on reForge** - on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Panchovix, Gradio 6) the extension adds what its own SenseNova lacks: editing with up to three reference pictures, think mode, the SenseNova schedule type, CFG normalization and upstream's steps and CFG. Self-correction works on Forge Neo only
+- **Generates again on current Forge Neo** - since its update of December 13, 2026, every SenseNova generation stopped with an error about `set_shift()`
+- **Edits no longer come out burned** - editing a picture with the seed and size that made it gave harsh contrast and black and white grain. The cause was the repeated seed, not the 1024x1024 size the README blamed. Edits with the same seed and settings as before come out different; text-to-image pictures stay the same
 
 Full version history: [Changelog](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki/Changelog) on the wiki.
 
