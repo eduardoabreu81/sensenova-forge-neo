@@ -250,21 +250,7 @@ def normalize_cfg(p) -> None:
 
 # --- registration ----------------------------------------------------------------------------------------------------
 
-def mark_verified() -> None:
-    """The extension's script in reForge's list of verified third-party scripts, for every family: it acts on SenseNova
-    only, so reForge's "not verified with third-party scripts" notice need not name it."""
-    try:
-        from modules_forge import feature_gate
-    except Exception:
-        return
-    entries = tuple(getattr(feature_gate, "VERIFIED_THIRD_PARTY", None) or ())
-    pattern = SCRIPT_TITLE.lower()
-    if all(entry[0] != pattern for entry in entries):
-        feature_gate.VERIFIED_THIRD_PARTY = entries + ((pattern, "*"),)
-
-
 def apply() -> None:
-    mark_verified()
     register_scheduler()
     hook_prompts()
     hook_noise()
