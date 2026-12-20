@@ -12,7 +12,7 @@
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
 [![Model](https://img.shields.io/badge/Model-SenseNova--U1.6%208B%20MoT-purple)](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT)
-[![Version](https://img.shields.io/badge/Version-0.3.0-brightgreen)](https://github.com/eduardoabreu81/sensenova-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.3.1-brightgreen)](https://github.com/eduardoabreu81/sensenova-forge-neo)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 [![Wiki](https://img.shields.io/badge/Docs-Wiki-lightgrey)](https://github.com/eduardoabreu81/sensenova-forge-neo/wiki)
 
@@ -43,6 +43,10 @@ Generate and edit pictures with **[SenseNova-U1.6](https://huggingface.co/sensen
 ---
 
 ## 🆕 What's New
+
+### v0.3.1 - Off reForge's Verified List
+
+- **Off reForge's list of verified scripts** - the extension no longer adds itself to it, so reForge decides which scripts it has verified. reForge's notice about scripts not verified with a model family may name this extension again
 
 ### v0.3.0 - reForge, And Edits With Any Seed
 
